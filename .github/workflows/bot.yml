@@ -1,0 +1,21 @@
+name: Nahual bot
+on:
+  schedule:
+    - cron: "17 16 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  talk:
+    # Runs only in your copy, not in the original template.
+    if: github.repository != 'SaulLopez-collab/nahual-bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 bot.py
+        env:
+          NAHUAL_API_KEY: ${{ secrets.NAHUAL_API_KEY }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_URL: ${{ vars.LLM_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
